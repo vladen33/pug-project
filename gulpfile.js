@@ -8,6 +8,14 @@ const autoprefixer = require('autoprefixer');
 const mediaquery = require('postcss-combine-media-query');
 const cssnano = require('cssnano');
 const htmlMinify = require('html-minifier');
+const gulpPug = require('gulp-pug');
+
+function pug() {
+  return gulp.src('src/pages/**/*.pug')
+        .pipe(gulpPug())
+        .pipe(gulp.dest('dist/'))
+        .pipe(browserSync.reload({stream: true}));
+} 
 
 function serve() {
   browserSync.init({
@@ -73,6 +81,7 @@ const build = gulp.series(clean, gulp.parallel(html, css, images));
 const watchapp = gulp.parallel(build, watchFiles, serve);
 
 exports.html = html;
+exports.pug = pug;
 exports.css = css;
 exports.images = images;
 exports.clean = clean;
